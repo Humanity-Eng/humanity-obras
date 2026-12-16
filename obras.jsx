@@ -653,7 +653,9 @@ const MARCAS={
 };
 function marcaDaObra(obra){
  const k=chaveObra(obra?obra.id:"",obra);
- return (k==="madalena"||k==="navegantes")?MARCAS.umare:MARCAS.humanity;
+ // As obras da Umaré, inclusive as de aditivo com ordem de serviço própria
+ const daUmare=["madalena","navegantes","madalena_ad1","navegantes_ad1"];
+ return daUmare.indexOf(k)>=0?MARCAS.umare:MARCAS.humanity;
 }
 // Logo da obra: imagem da Umaré ou o vetor da Humanity
 const LogoObra=({obra,h=40})=>{
